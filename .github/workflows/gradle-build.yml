@@ -1,0 +1,41 @@
+name: Java Gradle CI pipeline
+
+# when should this workflow executes?
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+#what tasks should GitHub perform?
+jobs:
+  build:
+
+    # GitHub will provide an Ubuntu machine
+    runs-on: ubuntu-latest
+    steps:
+
+      # step1: Download our GitHub code repo
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      # step2: configure java
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '27'
+
+      # step3: configure Gradle
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # step4: Give permission to gradle wrapper
+      - name: Make Gradle Wrapper Executable
+        run: chmod +x gradlew
+
+      # step 5: Build and test application
+      - name: Build application
+        run: ./gradlew clean build

@@ -1,4 +1,4 @@
-name: Java Gradle CI pipeline
+name: Java Gradle Docker CI pipeline
 
 # when should this workflow executes?
 on:
@@ -21,8 +21,8 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      # step2: configure java
-      - name: Set up JDK
+      # step2: configure java 27
+      - name: Set up JDK 27
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -32,10 +32,18 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # step4: Give permission to gradle wrapper
-      - name: Make Gradle Wrapper Executable
-        run: chmod +x gradlew
+      #step4: Build and test java application
+      - name: Build Application
+        run: |
+          chmod +x gradlew
+          ./gradlew clean build
 
-      # step 5: Build and test application
-      - name: Build application
-        run: ./gradlew clean build
+      #step5 Build docker image
+      - name: Build docker image
+        run: |
+          docker build -t task-management-api:ci .
+
+      #step6 verify docker image
+      - name: verify docker image
+        run: |
+          docker image inspect task-management-api:ci

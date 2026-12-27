@@ -84,6 +84,6 @@ jobs:
         if: github.event_name == 'push'
         run: |
           az containerapp update \
-            --name rg-task-management-dev \
+            --name task-management-api \
             --resource-group rg-task-management-dev \
             --image docker.io/venkatesh899369/task-management-api:${{ github.sha }}

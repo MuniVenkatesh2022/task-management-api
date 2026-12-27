@@ -76,14 +76,14 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Install container Apps extention
+      - name: Install container Apps extension
         if: github.event_name == 'push'
-        run: az extention add --name continerapp --upgrade
+        run: az extension add --name containerapp --upgrade
 
       - name: Deploy to Azure container Apps
         if: github.event_name == 'push'
         run: |
           az containerapp update \
             --name task-management-api \
-            --resource-group task-management-rg \
+            --resource-group rg-task-management-dev \
             --image docker.io/venkatesh899369/task-management-api:${{ github.sha }}

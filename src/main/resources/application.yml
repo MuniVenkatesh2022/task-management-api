@@ -3,7 +3,10 @@ spring:
     name: task-management-api
 server:
   port: 8080
-
+app:
+  environment: local
+  message: Welcome to Local Environment
+  max-tasks: 10
 management:
   endpoints:
     web:

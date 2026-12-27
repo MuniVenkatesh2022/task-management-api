@@ -1,0 +1,8 @@
+app:
+  environment: DEV
+  message: Welcome to Development Environment
+  max-tasks: 50
+
+logging:
+  level:
+    root: INFO

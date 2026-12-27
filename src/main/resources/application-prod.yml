@@ -1,0 +1,8 @@
+app:
+  environment: PROD
+  message: Welcome to Production Environment
+  max-tasks: 1000
+
+logging:
+  level:
+    root: WARN

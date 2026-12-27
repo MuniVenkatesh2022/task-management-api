@@ -1,0 +1,8 @@
+app:
+  environment: QA
+  message: Welcome to Testing Environment
+  max-tasks: 100
+
+logging:
+  level:
+    root: INFO

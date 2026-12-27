@@ -13,8 +13,8 @@ public class VersionController {
     public Map<String, String> getVersion() {
         return Map.of(
                 "application", "Task Management API",
-                "version", "1.0.0",
-                "message", "Successfully deployed using CI/CD"
+                "version", "2.0.0",
+                "message", "Learning Azure deployment rollback"
         );
     }
 }
